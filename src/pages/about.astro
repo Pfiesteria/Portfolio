@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Timeline from '../components/Timeline.astro';
+import profile from '../data/profile.json';
+
+const entries = (await getCollection('experience')).sort(
+  (a, b) => b.data.start.valueOf() - a.data.start.valueOf(),
+);
+const work = entries.filter((e) => e.data.type !== 'education');
+const education = entries.filter((e) => e.data.type === 'education');
+---
+
+<BaseLayout title="About" description={`Background, experience and education of ${profile.name}.`}>
+  <h1>About</h1>
+  <p>{profile.summary}</p>
+
+  {
+    work.length > 0 && (
+      <section>
+        <h2>Experience</h2>
+        <Timeline entries={work} />
+      </section>
+    )
+  }
+
+  <section>
+    <h2>Education</h2>
+    <Timeline entries={education} />
+  </section>
+</BaseLayout>

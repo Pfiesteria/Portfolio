@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SkillGroup from '../components/SkillGroup.astro';
+import { skillCategories } from '../lib/skills';
+import { getSortedProjects } from '../lib/projects';
+
+const projects = await getSortedProjects();
+---
+
+<BaseLayout title="Skills" description="Languages, frameworks and tools I work with, and the projects where I used them.">
+  <h1>Skills</h1>
+  {skillCategories.map((group) => <SkillGroup group={group} projects={projects} />)}
+</BaseLayout>

@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getSortedProjects } from '../../lib/projects';
+
+const projects = await getSortedProjects();
+---
+
+<BaseLayout title="Projects" description="Software projects I've designed and built.">
+  <h1>Projects</h1>
+  {projects.map((project) => <ProjectCard project={project} />)}
+</BaseLayout>

@@ -1,0 +1,16 @@
+---
+import type { Project } from '../lib/projects';
+import { formatMonthYear } from '../lib/dates';
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const { title, summary, date, skills } = project.data;
+---
+
+<article>
+  <h3><a href={`/projects/${project.id}`}>{title}</a></h3>
+  <p>{summary}</p>
+  <p><small>{formatMonthYear(date)} · {skills.join(', ')}</small></p>
+</article>

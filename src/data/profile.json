@@ -1,0 +1,11 @@
+{
+  "name": "Your Name",
+  "headline": "Software Engineer · B.S. Computer Science",
+  "summary": "Recent computer science graduate who enjoys building reliable backend systems and clean, usable interfaces. Replace this with a 2–3 sentence pitch about what you do and what you're looking for.",
+  "location": "City, State",
+  "links": {
+    "github": "https://github.com/your-username",
+    "linkedin": "https://www.linkedin.com/in/your-username"
+  },
+  "resumeUrl": "/resume.pdf"
+}

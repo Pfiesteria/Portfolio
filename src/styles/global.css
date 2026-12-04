@@ -1,0 +1,12 @@
+/* Minimal readable defaults only — visual design comes later. */
+body {
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+nav ul, .tags { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+label { display: block; margin-bottom: 0.75rem; }
+input, textarea { display: block; width: 100%; max-width: 30rem; }

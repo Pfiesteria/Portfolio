@@ -1,0 +1,26 @@
+[
+  {
+    "category": "Languages",
+    "skills": [
+      { "name": "Python", "level": "advanced", "years": 4, "highlight": true },
+      { "name": "Java", "level": "intermediate", "years": 3 },
+      { "name": "TypeScript", "level": "intermediate", "years": 2, "highlight": true },
+      { "name": "SQL", "level": "intermediate", "years": 2 }
+    ]
+  },
+  {
+    "category": "Frameworks & Libraries",
+    "skills": [
+      { "name": "React", "level": "intermediate", "years": 2, "highlight": true },
+      { "name": "Flask", "level": "intermediate", "years": 1 }
+    ]
+  },
+  {
+    "category": "Tools",
+    "skills": [
+      { "name": "Git", "level": "advanced", "years": 4, "highlight": true },
+      { "name": "Docker", "level": "beginner", "years": 1 },
+      { "name": "PostgreSQL", "level": "intermediate", "years": 2 }
+    ]
+  }
+]

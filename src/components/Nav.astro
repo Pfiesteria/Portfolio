@@ -1,0 +1,29 @@
+---
+import profile from '../data/profile.json';
+
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/skills', label: 'Skills' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
+];
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<header>
+  <nav aria-label="Main">
+    <ul>
+      {
+        links.map(({ href, label }) => (
+          <li>
+            <a href={href} aria-current={current === href ? 'page' : undefined}>
+              {label}
+            </a>
+          </li>
+        ))
+      }
+      <li><a href={profile.resumeUrl} download>Resume (PDF)</a></li>
+    </ul>
+  </nav>
+</header>

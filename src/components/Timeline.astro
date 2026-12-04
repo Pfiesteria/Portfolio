@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatRange } from '../lib/dates';
+
+interface Props {
+  entries: CollectionEntry<'experience'>[];
+}
+const { entries } = Astro.props;
+---
+
+<ol>
+  {
+    entries.map(({ data }) => (
+      <li>
+        <h3>
+          {data.title}, {data.org}
+        </h3>
+        <p>
+          <small>{formatRange(data.start, data.end)}</small>
+        </p>
+        {data.highlights.length > 0 && (
+          <ul>
+            {data.highlights.map((h) => (
+              <li>{h}</li>
+            ))}
+          </ul>
+        )}
+      </li>
+    ))
+  }
+</ol>

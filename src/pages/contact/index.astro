@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import profile from '../../data/profile.json';
+---
+
+<BaseLayout title="Contact" description={`Get in touch with ${profile.name}.`}>
+  <h1>Contact</h1>
+  <p>Send me a message below, or find me on <a href={profile.links.linkedin}>LinkedIn</a> and <a href={profile.links.github}>GitHub</a>.</p>
+  <ContactForm />
+</BaseLayout>

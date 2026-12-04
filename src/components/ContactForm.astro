@@ -1,0 +1,16 @@
+---
+// Netlify detects this form in the built HTML (data-netlify) and handles submissions.
+// The hidden "bot-field" is a honeypot: humans never see it, bots fill it in and get discarded.
+---
+
+<form name="contact" method="POST" action="/contact/thanks" data-netlify="true" netlify-honeypot="bot-field">
+  <input type="hidden" name="form-name" value="contact" />
+  <p class="visually-hidden" aria-hidden="true">
+    <label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+  </p>
+
+  <label>Name <input name="name" autocomplete="name" required /></label>
+  <label>Email <input type="email" name="email" autocomplete="email" required /></label>
+  <label>Message <textarea name="message" rows="6" required></textarea></label>
+  <button type="submit">Send message</button>
+</form>
