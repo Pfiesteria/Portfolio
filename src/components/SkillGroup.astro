@@ -18,7 +18,8 @@ const { group, projects } = Astro.props;
         const usedIn = projectsUsingSkill(skill.name, projects);
         return (
           <li>
-            <strong>{skill.name}</strong> — {skill.level}
+            <strong>{skill.name}</strong>
+            {skill.level && <> — {skill.level}</>}
             {skill.years !== undefined && <> · {skill.years} yr{skill.years === 1 ? '' : 's'}</>}
             {usedIn.length > 0 && (
               <>

@@ -1,11 +1,11 @@
 {
-  "name": "Your Name",
-  "headline": "Software Engineer · B.S. Computer Science",
-  "summary": "Recent computer science graduate who enjoys building reliable backend systems and clean, usable interfaces. Replace this with a 2–3 sentence pitch about what you do and what you're looking for.",
-  "location": "City, State",
+  "name": "Terence Fitzhugh",
+  "headline": "Software Engineer · B.S. Computer Science, University of Maryland",
+  "summary": "Computer science graduate from the University of Maryland with two software engineering internships at M&T Bank, where I shipped TypeScript and C# features used by 2,000+ branch employees. Outside of work I build full-stack projects end to end, including a real-time multiplayer Discord game played by 15,000 people.",
+  "location": "",
   "links": {
-    "github": "https://github.com/your-username",
-    "linkedin": "https://www.linkedin.com/in/your-username"
+    "github": "https://github.com/Pfiesteria",
+    "linkedin": "https://www.linkedin.com/in/terence-fitzhugh/"
   },
   "resumeUrl": "/resume.pdf"
 }

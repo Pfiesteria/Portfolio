@@ -3,7 +3,7 @@ import type { Project } from './projects';
 
 export type Skill = {
   name: string;
-  level: 'beginner' | 'intermediate' | 'advanced';
+  level?: 'beginner' | 'intermediate' | 'advanced';
   years?: number;
   /** Shown on the home page. */
   highlight?: boolean;

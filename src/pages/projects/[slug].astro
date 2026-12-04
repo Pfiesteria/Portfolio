@@ -21,7 +21,7 @@ const { Content } = await render(project);
     <p><a href="/projects">← All projects</a></p>
     <h1>{title}</h1>
     <p>{summary}</p>
-    <p><small>{formatMonthYear(date)} · {role}</small></p>
+    <p><small>{formatMonthYear(date)}{role && ` · ${role}`}</small></p>
     <ul class="tags" aria-label="Technologies">
       {skills.map((s) => <li>{s}</li>)}
     </ul>

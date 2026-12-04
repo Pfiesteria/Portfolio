@@ -16,7 +16,10 @@ const { entries } = Astro.props;
           {data.title}, {data.org}
         </h3>
         <p>
-          <small>{formatRange(data.start, data.end)}</small>
+          <small>
+            {formatRange(data.start, data.end)}
+            {data.location && ` · ${data.location}`}
+          </small>
         </p>
         {data.highlights.length > 0 && (
           <ul>

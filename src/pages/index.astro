@@ -11,7 +11,7 @@ const featured = await getFeaturedProjects(3);
 <BaseLayout>
   <section>
     <h1>{profile.name}</h1>
-    <p><strong>{profile.headline}</strong> · {profile.location}</p>
+    <p><strong>{profile.headline}</strong>{profile.location && ` · ${profile.location}`}</p>
     <p>{profile.summary}</p>
     <p>
       <a href={profile.resumeUrl} download>Download resume</a> ·

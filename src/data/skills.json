@@ -2,25 +2,50 @@
   {
     "category": "Languages",
     "skills": [
-      { "name": "Python", "level": "advanced", "years": 4, "highlight": true },
-      { "name": "Java", "level": "intermediate", "years": 3 },
-      { "name": "TypeScript", "level": "intermediate", "years": 2, "highlight": true },
-      { "name": "SQL", "level": "intermediate", "years": 2 }
+      { "name": "TypeScript", "highlight": true },
+      { "name": "JavaScript" },
+      { "name": "Python", "highlight": true },
+      { "name": "Java" },
+      { "name": "C#", "highlight": true },
+      { "name": "C" },
+      { "name": "SQL", "highlight": true },
+      { "name": "HTML/CSS" }
     ]
   },
   {
     "category": "Frameworks & Libraries",
     "skills": [
-      { "name": "React", "level": "intermediate", "years": 2, "highlight": true },
-      { "name": "Flask", "level": "intermediate", "years": 1 }
+      { "name": "React", "highlight": true },
+      { "name": "Next.js" },
+      { "name": "Angular" },
+      { "name": "NestJS", "highlight": true },
+      { "name": "Node.js" },
+      { "name": "Flask" },
+      { "name": "PyTorch" },
+      { "name": "NumPy" },
+      { "name": "Pandas" },
+      { "name": "Tailwind CSS" },
+      { "name": "REST APIs" }
     ]
   },
   {
-    "category": "Tools",
+    "category": "Databases",
     "skills": [
-      { "name": "Git", "level": "advanced", "years": 4, "highlight": true },
-      { "name": "Docker", "level": "beginner", "years": 1 },
-      { "name": "PostgreSQL", "level": "intermediate", "years": 2 }
+      { "name": "PostgreSQL", "highlight": true },
+      { "name": "Prisma" },
+      { "name": "Supabase" }
+    ]
+  },
+  {
+    "category": "Tools & Platforms",
+    "skills": [
+      { "name": "Docker" },
+      { "name": "Azure" },
+      { "name": "Vercel" },
+      { "name": "Railway" },
+      { "name": "Vite" },
+      { "name": "Swagger" },
+      { "name": "Dynatrace" }
     ]
   }
 ]
