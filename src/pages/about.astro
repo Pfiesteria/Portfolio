@@ -5,7 +5,7 @@ import Timeline from '../components/Timeline.astro';
 import profile from '../data/profile.json';
 
 const entries = (await getCollection('experience')).sort(
-  (a, b) => b.data.start.valueOf() - a.data.start.valueOf(),
+  (a, b) => a.data.order - b.data.order || b.data.start.valueOf() - a.data.start.valueOf(),
 );
 const work = entries.filter((e) => e.data.type !== 'education');
 const education = entries.filter((e) => e.data.type === 'education');
@@ -15,7 +15,7 @@ const education = entries.filter((e) => e.data.type === 'education');
   <section class="intro">
     <div class="container">
       <h1 class="page-title">About</h1>
-      <p class="summary">{profile.summary}</p>
+      {profile.about.map((paragraph) => <p class="summary">{paragraph}</p>)}
       <div class="actions">
         <a href={profile.resumeUrl} download class="btn btn-primary">Download resume</a>
         <a href="/contact" class="btn btn-secondary">Get in touch</a>

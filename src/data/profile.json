@@ -2,10 +2,14 @@
   "name": "Terence Fitzhugh",
   "headline": "Software Engineer · B.S. Computer Science, University of Maryland",
   "summary": "Computer science graduate from the University of Maryland with two software engineering internships at M&T Bank, where I shipped TypeScript and C# features used by 2,000+ branch employees. Outside of work I build full-stack projects end to end, including a real-time multiplayer Discord game played by 15,000 people.",
+  "about": [
+    "I'm a software engineer who graduated from the University of Maryland in 2025 with a B.S. in Computer Science and a minor in Astronomy. I have previously worked as a SWE intern at M&T Bank, where I was able to work on a variety of projects, two of the most notable being a fullstack TypeScript web application used by thousands of employees and work with the performance testing team to increase bank software reliablity.",
+    "Outside of engineering, I've worked at UMD's School of Public Health as an IT administrator doing onsite technical support and various hardware repairs and maintenance, and as an office assistant in its business office."
+  ],
   "location": "",
   "links": {
     "github": "https://github.com/Pfiesteria",
     "linkedin": "https://www.linkedin.com/in/terence-fitzhugh/"
   },
-  "resumeUrl": "/resume.pdf"
+  "resumeUrl": "/Terence_Fitzhugh_Resume.pdf"
 }

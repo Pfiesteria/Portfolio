@@ -36,6 +36,8 @@ const experience = defineCollection({
     start: z.coerce.date(),
     end: z.coerce.date().optional(),
     highlights: z.array(z.string()).default([]),
+    /** Higher numbers sort lower on the About page; ties go newest first. */
+    order: z.number().default(0),
     /** Education only: shown as tags. */
     courses: z.array(z.string()).default([]),
   }),

@@ -21,7 +21,7 @@ npm run preview  # serve dist/ locally
 | Skills (shown on the home page; `"highlight": true` makes one bold) | `src/data/skills.json` |
 | Projects (one page each) | `src/content/projects/*.md` |
 | Jobs, internships, education | `src/content/experience/*.md` |
-| Resume PDF | `public/resume.pdf` |
+| Resume PDF | `public/Terence_Fitzhugh_Resume.pdf` (path set in `resumeUrl` in `src/data/profile.json`) |
 
 Frontmatter is validated by the schemas in `src/content.config.ts`. A project's `skills` must
 match names in `skills.json` exactly, otherwise the build fails with an error telling you which one.

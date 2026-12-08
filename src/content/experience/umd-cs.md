@@ -11,6 +11,8 @@ courses:
   - "Human-Computer Interaction"
   - "Computer Systems"
   - "Machine Learning"
+  - "Discrete Math"
   - "Linear Algebra"
   - "Probability & Statistics"
+  - "Calculus I & II"
 ---
