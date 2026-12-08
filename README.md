@@ -18,7 +18,7 @@ npm run preview  # serve dist/ locally
 | What | Where |
 |---|---|
 | Name, headline, summary, links | `src/data/profile.json` |
-| Skills (and which appear on the home page: `"highlight": true`) | `src/data/skills.json` |
+| Skills (shown on the home page; `"highlight": true` makes one bold) | `src/data/skills.json` |
 | Projects (one page each) | `src/content/projects/*.md` |
 | Jobs, internships, education | `src/content/experience/*.md` |
 | Resume PDF | `public/resume.pdf` |

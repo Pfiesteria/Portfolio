@@ -1,6 +1,7 @@
 ---
 title: "Discord NYT Connections Bot"
 summary: "Real-time multiplayer Discord Activity where 15,000 players solve the daily NYT Connections puzzle together, with live shared progress and season leaderboards."
+category: "Discord Activity"
 date: 2026-06-01
 role: "Co-built with a teammate, with all development shared"
 skills: ["TypeScript", "React", "Node.js", "PostgreSQL", "Supabase", "Vite", "Tailwind CSS", "Vercel", "Railway"]

@@ -4,7 +4,6 @@ import profile from '../data/profile.json';
 const links = [
   { href: '/', label: 'Home' },
   { href: '/projects', label: 'Projects' },
-  { href: '/skills', label: 'Skills' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ];
@@ -12,7 +11,8 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
 <header>
-  <nav aria-label="Main">
+  <nav aria-label="Main" class="container">
+    <a href="/" class="brand">{profile.name}</a>
     <ul>
       {
         links.map(({ href, label }) => (
@@ -23,7 +23,58 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
           </li>
         ))
       }
-      <li><a href={profile.resumeUrl} download>Resume (PDF)</a></li>
+      <li><a href={profile.resumeUrl} download class="resume">Resume (PDF)</a></li>
     </ul>
   </nav>
 </header>
+
+<style>
+  header {
+    border-bottom: 1px solid var(--color-blush);
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 20px;
+  }
+  .brand {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    font-size: 15px;
+  }
+  ul a {
+    display: inline-block;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+  }
+  ul a:hover {
+    color: var(--color-ink);
+    background: var(--color-mint);
+  }
+  [aria-current='page'] {
+    font-weight: 600;
+    background: var(--color-mint);
+  }
+  .resume {
+    margin-left: 8px;
+    padding-inline: 16px;
+    font-weight: 600;
+    border: 1px solid var(--color-stone);
+  }
+</style>

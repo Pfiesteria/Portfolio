@@ -1,35 +1,111 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import ProjectList from '../components/ProjectList.astro';
+import SkillRows from '../components/SkillRows.astro';
 import profile from '../data/profile.json';
 import { getFeaturedProjects } from '../lib/projects';
-import { highlightedSkills } from '../lib/skills';
 
 const featured = await getFeaturedProjects(3);
+// "Software Engineer · B.S. Computer Science, …" → eyebrow + subtitle
+const [role, ...rest] = profile.headline.split(' · ');
+const subtitle = rest.join(' · ');
 ---
 
-<BaseLayout>
-  <section>
-    <h1>{profile.name}</h1>
-    <p><strong>{profile.headline}</strong>{profile.location && ` · ${profile.location}`}</p>
-    <p>{profile.summary}</p>
-    <p>
-      <a href={profile.resumeUrl} download>Download resume</a> ·
-      <a href="/contact">Get in touch</a>
-    </p>
+<BaseLayout fullWidth>
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">{role}</p>
+      <h1>{profile.name}</h1>
+      {subtitle && <p class="subtitle">{subtitle}{profile.location && ` · ${profile.location}`}</p>}
+      <p class="summary">{profile.summary}</p>
+      <div class="actions">
+        <a href={profile.resumeUrl} download class="btn btn-primary">
+          Download resume
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"></path></svg>
+        </a>
+        <a href="/contact" class="btn btn-secondary">Get in touch</a>
+      </div>
+      <p class="social">
+        <a href={profile.links.github} rel="me">GitHub</a>
+        <a href={profile.links.linkedin} rel="me">LinkedIn</a>
+      </p>
+    </div>
   </section>
 
-  <section>
-    <h2>Featured projects</h2>
-    {featured.map((project) => <ProjectCard project={project} />)}
-    <p><a href="/projects">All projects →</a></p>
+  <section class="container projects" aria-labelledby="projects-heading">
+    <div class="section-head">
+      <h2 id="projects-heading">Featured projects</h2>
+      <a href="/projects">All projects →</a>
+    </div>
+    <ProjectList projects={featured} />
   </section>
 
-  <section>
-    <h2>Top skills</h2>
-    <ul class="tags">
-      {highlightedSkills.map((s) => <li>{s.name}</li>)}
-    </ul>
-    <p><a href="/skills">All skills →</a></p>
+  <section class="container skills" aria-labelledby="skills-heading">
+    <div class="section-head">
+      <h2 id="skills-heading">Skills</h2>
+      <p class="legend"><b>Bold</b> = used most</p>
+    </div>
+    <SkillRows />
   </section>
 </BaseLayout>
+
+<style>
+  .hero {
+    background: var(--color-mint);
+  }
+  .hero .container {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-block: 96px 88px;
+  }
+  .hero .eyebrow {
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    color: var(--color-ink); /* muted grey is too low-contrast on mint */
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(44px, 7vw, 80px);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+  .subtitle {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 500;
+  }
+  .summary {
+    margin: 0;
+    max-width: 640px;
+    font-size: 18px;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .social {
+    display: flex;
+    gap: 20px;
+    margin: 4px 0 0;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .projects {
+    padding-block: 88px 80px;
+  }
+  .skills {
+    padding-block: 8px 88px;
+  }
+  .legend {
+    margin: 0;
+    font-size: 14px;
+    color: var(--color-muted);
+  }
+  .legend b {
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+</style>

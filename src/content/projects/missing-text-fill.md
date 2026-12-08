@@ -1,6 +1,7 @@
 ---
 title: "Missing Text Fill App"
 summary: "BERT-based masked language model that predicts missing words with 72% accuracy, served through a Flask web interface."
+category: "Machine learning"
 date: 2025-05-01 # TODO: confirm date
 skills: ["Python", "PyTorch", "Flask"]
 repoUrl: "https://github.com/Pfiesteria/Text-Fill"

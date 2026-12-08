@@ -12,25 +12,153 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props as { project: Project };
-const { title, summary, date, role, skills, repoUrl, demoUrl, image } = project.data;
+const { title, summary, category, date, role, skills, repoUrl, demoUrl, image } = project.data;
 const { Content } = await render(project);
+const label = [category, formatMonthYear(date)].filter(Boolean).join(' · ');
 ---
 
 <BaseLayout title={title} description={summary}>
-  <article>
-    <p><a href="/projects">← All projects</a></p>
-    <h1>{title}</h1>
-    <p>{summary}</p>
-    <p><small>{formatMonthYear(date)}{role && ` · ${role}`}</small></p>
-    <ul class="tags" aria-label="Technologies">
-      {skills.map((s) => <li>{s}</li>)}
-    </ul>
-    <p>
-      {repoUrl && <a href={repoUrl}>Source code</a>}
-      {repoUrl && demoUrl && ' · '}
-      {demoUrl && <a href={demoUrl}>Live demo</a>}
-    </p>
-    {image && <Image src={image} alt={`Screenshot of ${title}`} />}
-    <Content />
-  </article>
+  <a href="/projects" class="back">← All projects</a>
+
+  <header class="head">
+    <p class="eyebrow">{label}</p>
+    <h1 class="page-title">{title}</h1>
+    <p class="lede">{summary}</p>
+    {
+      (demoUrl || repoUrl) && (
+        <div class="actions">
+          {demoUrl && <a href={demoUrl} class="btn btn-primary">Live demo</a>}
+          {repoUrl && <a href={repoUrl} class:list={['btn', demoUrl ? 'btn-secondary' : 'btn-primary']}>Source code</a>}
+        </div>
+      )
+    }
+  </header>
+
+  {image && <Image src={image} alt={`Screenshot of ${title}`} class="shot" />}
+
+  <div class="columns">
+    <article class="prose">
+      <Content />
+    </article>
+
+    <aside>
+      <dl>
+        {
+          role && (
+            <div>
+              <dt>Role</dt>
+              <dd>{role}</dd>
+            </div>
+          )
+        }
+        <div>
+          <dt>Date</dt>
+          <dd>{formatMonthYear(date)}</dd>
+        </div>
+        <div>
+          <dt>Stack</dt>
+          <dd>
+            <ul class="tags">
+              {skills.map((s) => <li>{s}</li>)}
+            </ul>
+          </dd>
+        </div>
+      </dl>
+    </aside>
+  </div>
 </BaseLayout>
+
+<style>
+  .back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 24px 0 40px;
+  }
+  .lede {
+    margin: 0;
+    max-width: 720px;
+    font-size: 20px;
+    line-height: 1.55;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    margin-bottom: 64px;
+  }
+  .columns {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 48px 64px;
+  }
+  .prose {
+    flex: 999 1 560px;
+    min-width: 0;
+    max-width: 680px;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  .prose :global(h2) {
+    margin: 40px 0 12px;
+    font-size: 26px;
+  }
+  .prose :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .prose :global(p) {
+    margin: 0 0 16px;
+  }
+  .prose :global(ul) {
+    margin: 0 0 16px;
+    padding-left: 22px;
+  }
+  .prose :global(li + li) {
+    margin-top: 8px;
+  }
+  aside {
+    flex: 1 1 260px;
+    min-width: 0;
+    border-top: 1px solid var(--color-stone);
+  }
+  dl {
+    margin: 0;
+    font-size: 15px;
+  }
+  dl > div {
+    padding-block: 18px;
+    border-bottom: 1px solid var(--color-stone);
+  }
+  dl > div:last-child {
+    border-bottom: 0;
+  }
+  dt {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  dd {
+    margin: 6px 0 0;
+  }
+  dd .tags {
+    margin-top: 10px;
+  }
+</style>

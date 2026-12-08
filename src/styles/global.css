@@ -1,12 +1,188 @@
-/* Minimal readable defaults only — visual design comes later. */
-body {
-  font-family: system-ui, sans-serif;
-  line-height: 1.6;
-  max-width: 48rem;
-  margin: 0 auto;
-  padding: 0 1rem;
+/* Design tokens — palette: coolors.co/e2dadb-dae2df-a2a7a5-6d696a-ffffff, plus one deep ink for text. */
+:root {
+  --color-bg: #ffffff;
+  --color-mint: #dae2df; /* hero band, chips, current nav item */
+  --color-blush: #e2dadb; /* hairline rules: nav, footer */
+  --color-stone: #a2a7a5; /* dividers and outlines only — too light for text */
+  --color-muted: #6d696a; /* secondary text, on white only */
+  --color-ink: #2b2829; /* headings, body, primary buttons */
+
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+
+  --container: 1120px;
+  --gutter: 32px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
 }
-nav ul, .tags { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.75rem; }
-.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-label { display: block; margin-bottom: 0.75rem; }
-input, textarea { display: block; width: 100%; max-width: 30rem; }
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: var(--color-ink);
+}
+a:hover {
+  color: var(--color-muted);
+}
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* Layout */
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+.page {
+  padding-block: 64px 88px;
+}
+@media (max-width: 600px) {
+  :root {
+    --gutter: 20px;
+  }
+}
+
+/* Shared pieces */
+.eyebrow {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.page-title {
+  margin: 0;
+  font-size: clamp(40px, 6vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.page-intro {
+  margin: 16px 0 0;
+  max-width: 620px;
+  font-size: 18px;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+.section-head h2 {
+  margin: 0;
+  font-size: 36px;
+  letter-spacing: -0.02em;
+}
+.section-head a {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-primary {
+  background: var(--color-ink);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: var(--color-muted);
+  border-color: var(--color-muted);
+  color: #fff;
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--color-ink);
+}
+.btn-secondary:hover {
+  background: var(--color-ink);
+  color: #fff;
+}
+
+.tags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.tags li {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--color-mint);
+}
+
+/* Forms */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+label {
+  display: block;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+input,
+textarea {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  margin-top: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-stone);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  color: var(--color-ink);
+  background: #fff;
+}
+input:focus,
+textarea:focus {
+  border-color: var(--color-ink);
+}

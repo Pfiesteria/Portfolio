@@ -7,9 +7,11 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  /** Let the page lay out its own full-width sections (home page). Otherwise content sits in the centered container. */
+  fullWidth?: boolean;
 }
 
-const { title, description = profile.summary } = Astro.props;
+const { title, description = profile.summary, fullWidth = false } = Astro.props;
 const fullTitle = title ? `${title} | ${profile.name}` : `${profile.name} — ${profile.headline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -26,6 +28,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
 
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    />
+
     <!-- Open Graph: link previews in LinkedIn, Slack, email -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
@@ -36,7 +45,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <Nav />
-    <main>
+    <main class:list={[!fullWidth && 'container page']}>
       <slot />
     </main>
     <Footer />

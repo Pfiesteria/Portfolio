@@ -14,6 +14,8 @@ const projects = defineCollection({
     z.object({
       title: z.string(),
       summary: z.string(),
+      /** Short label shown above the title, e.g. "Machine learning". */
+      category: z.string().optional(),
       date: z.coerce.date(),
       role: z.string().optional(),
       skills: z.array(skillName).min(1),
@@ -34,6 +36,8 @@ const experience = defineCollection({
     start: z.coerce.date(),
     end: z.coerce.date().optional(),
     highlights: z.array(z.string()).default([]),
+    /** Education only: shown as tags. */
+    courses: z.array(z.string()).default([]),
   }),
 });
 

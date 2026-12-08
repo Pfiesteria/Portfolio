@@ -4,13 +4,85 @@ import { formatMonthYear } from '../lib/dates';
 
 interface Props {
   project: Project;
+  /** 1-based position, shown as 01, 02, … */
+  index: number;
+  /** Add the month and year to the label (Projects page). */
+  showDate?: boolean;
+  /** Heading level: h3 under a section heading (home), h2 directly under the page title. */
+  headingLevel?: 2 | 3;
 }
-const { project } = Astro.props;
-const { title, summary, date, skills } = project.data;
+const { project, index, showDate = false, headingLevel = 3 } = Astro.props;
+const { title, summary, category, date, skills, repoUrl, demoUrl } = project.data;
+const label = [category, showDate && formatMonthYear(date)].filter(Boolean).join(' · ');
+const Heading = headingLevel === 2 ? 'h2' : 'h3';
 ---
 
-<article>
-  <h3><a href={`/projects/${project.id}`}>{title}</a></h3>
-  <p>{summary}</p>
-  <p><small>{formatMonthYear(date)} · {skills.join(', ')}</small></p>
-</article>
+<li>
+  <p class="num" aria-hidden="true">{String(index).padStart(2, '0')}</p>
+  <div class="body">
+    {label && <p class="eyebrow">{label}</p>}
+    <Heading class="title"><a href={`/projects/${project.id}`}>{title}</a></Heading>
+    <p class="summary">{summary}</p>
+    <p class="stack">{skills.join(' · ')}</p>
+    {
+      (demoUrl || repoUrl) && (
+        <p class="links">
+          {demoUrl && <a href={demoUrl}>Live demo</a>}
+          {repoUrl && <a href={repoUrl}>Code</a>}
+        </p>
+      )
+    }
+  </div>
+</li>
+
+<style>
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 48px;
+    padding-block: 40px;
+    border-bottom: 1px solid var(--color-stone);
+  }
+  .num {
+    margin: 0;
+    width: 48px;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--color-muted);
+  }
+  .body {
+    flex: 999 1 480px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .title {
+    margin: 0;
+    font-size: 30px;
+  }
+  .title a {
+    text-decoration: none;
+  }
+  .title a:hover {
+    text-decoration: underline;
+    color: var(--color-ink);
+  }
+  .summary {
+    margin: 0;
+    max-width: 620px;
+  }
+  .stack {
+    margin: 0;
+    font-size: 14px;
+    color: var(--color-muted);
+  }
+  .links {
+    margin: 0;
+    display: flex;
+    gap: 20px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+</style>

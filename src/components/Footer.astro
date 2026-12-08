@@ -3,10 +3,43 @@ import profile from '../data/profile.json';
 ---
 
 <footer>
-  <ul class="tags">
-    <li><a href={profile.links.github} rel="me">GitHub</a></li>
-    <li><a href={profile.links.linkedin} rel="me">LinkedIn</a></li>
-    <li><a href="/contact">Contact</a></li>
-  </ul>
-  <p>© {new Date().getFullYear()} {profile.name}</p>
+  <div class="container">
+    <p>© {new Date().getFullYear()} {profile.name}</p>
+    <ul>
+      <li><a href={profile.links.github} rel="me">GitHub</a></li>
+      <li><a href={profile.links.linkedin} rel="me">LinkedIn</a></li>
+      <li><a href="/contact">Contact</a></li>
+    </ul>
+  </div>
 </footer>
+
+<style>
+  footer {
+    border-top: 1px solid var(--color-blush);
+    font-size: 14px;
+    color: var(--color-muted);
+  }
+  .container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 40px 48px;
+  }
+  p {
+    margin: 0;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 20px;
+  }
+  a {
+    color: var(--color-muted);
+  }
+  a:hover {
+    color: var(--color-ink);
+  }
+</style>

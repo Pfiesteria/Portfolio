@@ -5,7 +5,70 @@ import profile from '../../data/profile.json';
 ---
 
 <BaseLayout title="Contact" description={`Get in touch with ${profile.name}.`}>
-  <h1>Contact</h1>
-  <p>Send me a message below, or find me on <a href={profile.links.linkedin}>LinkedIn</a> and <a href={profile.links.github}>GitHub</a>.</p>
-  <ContactForm />
+  <div class="layout">
+    <div class="side">
+      <h1 class="page-title">Contact</h1>
+      <p class="page-intro">
+        Hiring, collaborating, or just curious about a project? Send me a message and I'll get back to you.
+      </p>
+      <ul class="links">
+        <li><a href={profile.links.linkedin} rel="me">LinkedIn <span aria-hidden="true">→</span></a></li>
+        <li><a href={profile.links.github} rel="me">GitHub <span aria-hidden="true">→</span></a></li>
+        <li><a href={profile.resumeUrl} download>Resume (PDF) <span aria-hidden="true">↓</span></a></li>
+      </ul>
+    </div>
+    <div class="panel">
+      <ContactForm />
+    </div>
+  </div>
 </BaseLayout>
+
+<style>
+  .layout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 48px 80px;
+  }
+  .side {
+    flex: 1 1 360px;
+    min-width: 0;
+  }
+  .page-intro {
+    max-width: 440px;
+  }
+  .links {
+    list-style: none;
+    margin: 32px 0 0;
+    padding: 0;
+    max-width: 440px;
+    border-top: 1px solid var(--color-stone);
+  }
+  .links li {
+    border-bottom: 1px solid var(--color-stone);
+  }
+  .links a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 60px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .panel {
+    flex: 999 1 480px;
+    min-width: 0;
+    padding: 40px;
+    border-radius: 20px;
+    background: var(--color-mint);
+  }
+  @media (max-width: 600px) {
+    .panel {
+      padding: 24px;
+    }
+  }
+  .panel :global(input),
+  .panel :global(textarea) {
+    max-width: none;
+  }
+</style>

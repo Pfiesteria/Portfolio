@@ -1,12 +1,23 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
+import ProjectList from '../../components/ProjectList.astro';
 import { getSortedProjects } from '../../lib/projects';
 
 const projects = await getSortedProjects();
 ---
 
 <BaseLayout title="Projects" description="Software projects I've designed and built.">
-  <h1>Projects</h1>
-  {projects.map((project) => <ProjectCard project={project} />)}
+  <header class="intro">
+    <h1 class="page-title">Projects</h1>
+    <p class="page-intro">
+      Software projects I've designed and built, from a multiplayer game with 15,000 players to a BERT language model.
+    </p>
+  </header>
+  <ProjectList projects={projects} showDate headingLevel={2} />
 </BaseLayout>
+
+<style>
+  .intro {
+    margin-bottom: 56px;
+  }
+</style>

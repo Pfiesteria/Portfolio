@@ -1,6 +1,7 @@
 ---
 title: "League of Legends Match Data Platform"
 summary: "Full-stack match tracker with a NestJS REST API and Next.js frontend that syncs and displays match history, champion win rates and stat breakdowns."
+category: "Full-stack app"
 date: 2026-06-01 # TODO: confirm date
 skills: ["TypeScript", "NestJS", "Next.js", "PostgreSQL", "Prisma", "Docker", "Swagger"]
 repoUrl: "https://github.com/Pfiesteria/lol-tracker"

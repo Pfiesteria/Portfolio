@@ -12,23 +12,85 @@ const { entries } = Astro.props;
   {
     entries.map(({ data }) => (
       <li>
-        <h3>
-          {data.title}, {data.org}
-        </h3>
-        <p>
-          <small>
-            {formatRange(data.start, data.end)}
-            {data.location && ` · ${data.location}`}
-          </small>
-        </p>
-        {data.highlights.length > 0 && (
-          <ul>
-            {data.highlights.map((h) => (
-              <li>{h}</li>
-            ))}
-          </ul>
-        )}
+        <div class="when">
+          <p class="dates">{formatRange(data.start, data.end)}</p>
+          {data.location && <p>{data.location}</p>}
+        </div>
+        <div class="what">
+          <h3>{data.title}</h3>
+          <p class="org">{data.org}</p>
+          {data.highlights.length > 0 && (
+            <ul class="highlights">
+              {data.highlights.map((h) => (
+                <li>{h}</li>
+              ))}
+            </ul>
+          )}
+          {data.courses.length > 0 && (
+            <>
+              <p class="eyebrow">Courses</p>
+              <ul class="tags">
+                {data.courses.map((c) => (
+                  <li>{c}</li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
       </li>
     ))
   }
 </ol>
+
+<style>
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--color-stone);
+  }
+  ol > li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 48px;
+    padding-block: 36px;
+    border-bottom: 1px solid var(--color-stone);
+  }
+  .when {
+    flex: 0 0 220px;
+    font-size: 14px;
+    color: var(--color-muted);
+  }
+  .when p {
+    margin: 0;
+  }
+  .when .dates {
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .what {
+    flex: 999 1 480px;
+    min-width: 0;
+  }
+  h3 {
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.25;
+  }
+  .org {
+    margin: 2px 0 14px;
+    font-weight: 500;
+    color: var(--color-muted);
+  }
+  .highlights {
+    max-width: 680px;
+    margin: 0;
+    padding-left: 20px;
+  }
+  .highlights li + li {
+    margin-top: 8px;
+  }
+  .eyebrow {
+    margin-bottom: 10px;
+  }
+</style>

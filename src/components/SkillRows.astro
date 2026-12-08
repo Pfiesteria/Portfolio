@@ -1,0 +1,53 @@
+---
+import { skillCategories } from '../lib/skills';
+---
+
+<dl>
+  {
+    skillCategories.map((group) => (
+      <div class="row">
+        <dt>{group.category}</dt>
+        <dd>
+          {group.skills.map((skill, i) => (
+            <>
+              {i > 0 && ' · '}
+              {skill.highlight ? <b>{skill.name}</b> : skill.name}
+            </>
+          ))}
+        </dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  dl {
+    margin: 0;
+    border-top: 1px solid var(--color-stone);
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 48px;
+    padding-block: 28px;
+    border-bottom: 1px solid var(--color-stone);
+  }
+  dt {
+    flex: 0 0 220px;
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 600;
+  }
+  dd {
+    flex: 999 1 480px;
+    min-width: 0;
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--color-muted);
+  }
+  b {
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+</style>
