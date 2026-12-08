@@ -11,7 +11,8 @@ interface Props {
   fullWidth?: boolean;
 }
 
-const { title, description = profile.summary, fullWidth = false } = Astro.props;
+// Default description for search results and link previews: the first paragraph of the About bio.
+const { title, description = profile.about[0], fullWidth = false } = Astro.props;
 const fullTitle = title ? `${title} | ${profile.name}` : `${profile.name} — ${profile.headline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
