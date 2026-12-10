@@ -5,6 +5,13 @@ category: "Full-stack app"
 date: 2026-06-01 # TODO: confirm date
 skills: ["TypeScript", "NestJS", "Next.js", "PostgreSQL", "Prisma", "Docker", "Swagger"]
 repoUrl: "https://github.com/Pfiesteria/lol-tracker"
+screenshots:
+  - src: "/LoL-Tracker img1.png"
+    alt: "LoL Tracker player profile showing win rate summary, champion stats, and match history"
+    caption: "Player dashboard with overall win rate summary, champion breakdown, and paginated match history."
+  - src: "/LoL-Tracker img2.png"
+    alt: "LoL Tracker home page showing tracked players and latest games feed"
+    caption: "Tracked players overview with win-rate cards and a cross-account latest games feed."
 featured: true
 ---
 
